@@ -1,0 +1,6 @@
+{
+  "appId": "com.dodo.turkiyehava",
+  "appName": "Türkiye Hava",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

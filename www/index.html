@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Türkiye Hava</title>
+<meta name="description" content="Türkiye için 15 günlük, çok modelli ve yerel ayarlı hava durumu tahmini.">
+<meta name="theme-color" content="#0a5cad">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button id="placeBtn" class="place" aria-label="Konum değiştir">
+    <span id="place">Ankara</span>
+    <small id="placeSub">Türkiye</small>
+  </button>
+  <button id="reload" class="iconbtn" aria-label="Yenile" title="Yenile">
+    <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</header>
+
+<section id="now" class="now" hidden>
+  <div class="nowmain">
+    <div id="nowIcon" class="nowicon"></div>
+    <div>
+      <div id="nowTemp" class="nowtemp">–</div>
+      <div id="nowText" class="nowtext"></div>
+    </div>
+  </div>
+  <p id="nowMeta" class="nowmeta"></p>
+  <div id="hours" class="hours scroll"></div>
+  <p id="updated" class="updated"></p>
+</section>
+
+<main>
+  <section class="card">
+    <label for="model" class="lbl">Tahmin modeli</label>
+    <select id="model"></select>
+    <p id="modelNote" class="small"></p>
+  </section>
+
+  <section class="card">
+    <h2>15 günlük tahmin</h2>
+    <ul id="days" class="days"></ul>
+    <p class="legend small"><i class="conf yuksek"></i>yüksek <i class="conf orta"></i>orta <i class="conf dusuk"></i>düşük güven · Bir güne dokununca ayrıntı ve modellerin ham değerleri açılır.</p>
+  </section>
+
+  <section class="card">
+    <h2>Sıcaklık eğilimi</h2>
+    <svg id="chart" class="chart" role="img" aria-label="15 günlük en yüksek ve en düşük sıcaklık grafiği"></svg>
+    <p class="small"><i class="sw hi"></i>en yüksek <i class="sw lo"></i>en düşük · gölgeli alan olası aralık (%10–%90)</p>
+  </section>
+
+  <section class="card">
+    <h2>Bu konumda modellerin isabeti</h2>
+    <div id="acc"></div>
+  </section>
+
+  <section class="card about">
+    <h2>Ne kadar güvenilir?</h2>
+    <p>İlk 3 gün genellikle 1–2 °C içinde isabetlidir. 7. günden sonra hata büyür, 10. günden sonra tahmin bir eğilim olarak okunmalıdır. Uygulama bu yüzden her gün için bir güven seviyesi ve olası aralık gösterir.</p>
+    <p class="small">Veri: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) üzerinden ECMWF, DWD, NOAA, UK Met Office, Météo-France ve Kanada Çevre Bakanlığı modelleri. "Kendi modelim" ve "ortalama" seçenekleri bu verilerin uygulama tarafından birleştirilmiş ve düzeltilmiş halidir. Resmî uyarılar için Meteoroloji Genel Müdürlüğü'nü takip edin.</p>
+  </section>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Konum seç">
+    <div class="phead">
+      <input id="q" type="search" placeholder="Şehir ya da ilçe ara" autocomplete="off" aria-label="Şehir ya da ilçe ara">
+      <button id="close" class="iconbtn" aria-label="Kapat">×</button>
+    </div>
+    <button id="gps" class="gps">Konumumu kullan</button>
+    <ul id="results" class="list"></ul>
+    <h3>Kayıtlı konumlar</h3>
+    <ul id="favs" class="list"></ul>
+  </div>
+</div>
+
+<div id="busy" class="busy" hidden><span class="spin"></span><span id="busyText"></span></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

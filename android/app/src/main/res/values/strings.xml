@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Türkiye Hava</string>
+    <string name="title_activity_main">Türkiye Hava</string>
+    <string name="package_name">com.dodo.turkiyehava</string>
+    <string name="custom_url_scheme">com.dodo.turkiyehava</string>
+</resources>

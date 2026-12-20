@@ -1,0 +1,20 @@
+{
+  "name": "turkiye-hava",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Türkiye için 15 günlük çok modelli hava durumu uygulaması",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/model.test.mjs",
+    "sync": "cap sync android"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^7.6.11"
+  }
+}
